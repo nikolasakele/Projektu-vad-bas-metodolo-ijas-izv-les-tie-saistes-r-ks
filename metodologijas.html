@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kādas metodoloģijas ir</title>
+    <style>
+        body { margin: 0; display: flex; font-family: Arial, sans-serif; background: #fdf1f6; color: #3d2a33; }
+        .kreisa-puse { width: 250px; background: #f7d3e1; color: #8a2a55; padding: 20px; position: fixed; height: 100%; box-sizing: border-box; }
+        .kreisa-puse h3 { margin-top: 5px; font-size: 20px; }
+        .vards { font-size: 13px; margin-bottom: 20px; color: #a4476e; }
+        .kreisa-puse a { color: #8a2a55; display: block; text-decoration: none; padding: 8px 10px; margin-bottom: 3px; border-radius: 8px; }
+        .kreisa-puse a:hover { background: #fbe6ee; }
+        .kreisa-puse a.aktiva { color: white; font-weight: bold; background: #d9588f; }
+        .liela-lapa { margin-left: 290px; padding: 25px; width: 100%; box-sizing: border-box; }
+        .balta-kaste { background: white; padding: 35px; border-radius: 16px; min-height: 500px; line-height: 1.55; }
+        .balta-kaste h1, .balta-kaste h2, .balta-kaste h3, .balta-kaste a { color: #b03a6f; }
+        .balta-kaste h1 { margin-top: 0; }
+        .attels-vieta { background: #fdf1f6; border: 2px dashed #e8a3bf; color: #a4476e; text-align: center; padding: 50px 20px; margin: 18px 0; font-size: 14px; }
+        .kartites { display: flex; flex-wrap: wrap; gap: 15px; margin: 20px 0; }
+        .kartite { flex: 1; min-width: 180px; background: #fdf1f6; border-radius: 12px; padding: 18px; border-top: 5px solid #e8a3bf; }
+        .kartite h3 { margin-top: 0; }
+        .skaitli { display: flex; flex-wrap: wrap; gap: 15px; margin: 20px 0; }
+        .skaitlis { flex: 1; min-width: 120px; background: #f7d3e1; border-radius: 12px; padding: 15px; text-align: center; }
+        .skaitlis b { display: block; font-size: 30px; color: #b03a6f; }
+        .jautajums { margin-bottom: 18px; }
+        .jautajums label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .jautajums select { width: 100%; max-width: 420px; padding: 8px; font-size: 15px; border: 1px solid #e8a3bf; border-radius: 8px; }
+        .poga { background: #d9588f; color: white; border: none; padding: 12px 28px; font-size: 17px; font-weight: bold; border-radius: 25px; cursor: pointer; }
+        .ieteikums { background: #fde8f0; border-left: 8px solid #d9588f; padding: 15px 20px; margin: 15px 0; }
+        .ieteikums h2 { margin: 0 0 8px 0; }
+        .josla-rinda { margin-bottom: 12px; }
+        .josla-fons { background: #f3dbe5; border-radius: 12px; height: 24px; }
+        .josla { background: #e8a3bf; height: 24px; border-radius: 12px; }
+        .josla-labaka { background: #d9588f; }
+        table { border-collapse: collapse; margin: 12px 0; }
+        th, td { border: 1px solid #e8c4d3; padding: 6px 12px; text-align: left; }
+        th { background: #f7d3e1; color: #8a2a55; }
+        .piezime { color: #7a5a68; font-size: 14px; }
+        .kajene { margin-top: 40px; padding-top: 15px; border-top: 1px solid #f0cbd9; font-size: 13px; color: #a4476e; }
+        @media (max-width: 800px) {
+            body { flex-direction: column; }
+            .kreisa-puse { position: static; width: 100%; height: auto; }
+            .liela-lapa { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kreisa-puse">
+        <h3>Izvēlne</h3>
+        <div class="vards">Nikola Šakele</div>
+        <a href="index.html">Sākums</a>
+        <a href="kapec.html">Kāpēc vajag?</a>
+        <a href="metodologijas.html" class="aktiva">Kādas metodoloģijas ir?</a>
+        <a href="riks.html">Izvēlies metodoloģiju</a>
+        <a href="ka-darbojas.html">Kā tas darbojas?</a>
+        <a href="par-mani.html">Par mani</a>
+    </div>
+
+    <div class="liela-lapa">
+        <div class="balta-kaste">
+            <h1>Kādas projektu vadības metodoloģijas ir?</h1>
+            <p>Savā darbā apskatu piecas metodoloģijas, kuras minēja arī aptaujas respondenti. Lai nesarežģītu, visas pieejas saucu par metodoloģijām.</p>
+            
+            <div><img src="shemas.png" width="80%"> </div>
+            <div class="kartite" style="margin-bottom:15px">
+                <h3>Waterfall (kaskādes modelis)</h3>
+                <p><b>Kā strādā:</b> Projekts iet cauri secīgiem posmiem: prasības, projektēšana, izstrāde, testēšana, ieviešana. Nākamais posms sākas, kad iepriekšējais ir pabeigts.</p>
+                <p><b>Kam der:</b> Stabilas, skaidras prasības un stingri termiņi.</p>
+                <p><b>Trūkums:</b> Grūti pielāgoties izmaiņām.</p>
+                <p class="piezime">Manā aptaujā: 21 projekti, no tiem veiksmīgi 18.</p>
+            </div>
+            <div class="kartite" style="margin-bottom:15px">
+                <h3>Agile/Scrum</h3>
+                <p><b>Kā strādā:</b> Darbs sadalīts īsos ciklos (sprintos), kas nav garāki par mēnesi. Cikla beigās komanda pārbauda rezultātu un pielāgo turpmāko darbu kopā ar klientu.</p>
+                <p><b>Kam der:</b> Mainīgas prasības un aktīvs klients.</p>
+                <p><b>Trūkums:</b> Grūtāk paredzēt termiņu un izmaksas.</p>
+                <p class="piezime">Manā aptaujā: 24 projekti, no tiem veiksmīgi 23.</p>
+            </div>
+            <div class="kartite" style="margin-bottom:15px">
+                <h3>Kanban</h3>
+                <p><b>Kā strādā:</b> Uzdevumi redzami uz dēļa, un vienlaikus veicamo darbu skaits ir ierobežots. Nav fiksētu ciklu.</p>
+                <p><b>Kam der:</b> Nepārtraukts darbs un elastīgi termiņi.</p>
+                <p><b>Trūkums:</b> Nav fiksēta kopplāna.</p>
+                <p class="piezime">Manā aptaujā: 11 projekti, no tiem veiksmīgi 10.</p>
+            </div>
+            <div class="kartite" style="margin-bottom:15px">
+                <h3>Hibrīdā pieeja</h3>
+                <p><b>Kā strādā:</b> Apvieno tradicionālās un agilās metodes: paņem no katras to, kas tai padodas labi, un atstāj malā to, kas traucē.</p>
+                <p><b>Kam der:</b> Stingri termiņi, bet daļēji mainīgas prasības.</p>
+                <p><b>Trūkums:</b> Grūtāk saskaņot divas pieejas vienā projektā.</p>
+                <p class="piezime">Manā aptaujā: 31 projekti, no tiem veiksmīgi 29.</p>
+            </div>
+            <div class="kartite" style="margin-bottom:15px">
+                <h3>Lean/Six Sigma</h3>
+                <p><b>Kā strādā:</b> Lean novērš zudumus, Six Sigma samazina procesu svārstības. Nāk no ražošanas.</p>
+                <p><b>Kam der:</b> Stabili, atkārtoti procesi.</p>
+                <p><b>Trūkums:</b> Mazāk piemērota jaunu produktu izstrādei.</p>
+                <p class="piezime">Manā aptaujā: 8 projekti, no tiem veiksmīgi 6.</p>
+            </div>
+
+            <h3>Bez formālas metodoloģijas</h3>
+            <p>Daļa uzņēmumu strādā bez formālas metodoloģijas un paļaujas uz vadītāja pieredzi. Aptaujā tādi bija 8 no 103 projektiem, un tikai 2 no tiem bija veiksmīgi.</p>
+
+            <p class="piezime">Visām metodoloģijām veiksmīgo projektu daļa ir līdzīga (75–96%), un projektu skaits katrā ir mazs. Tāpēc nevar teikt, ka kāda ir labāka par pārējām. Svarīgi ir, lai tā atbilstu projekta apstākļiem.</p>
+            <p><a href="riks.html"><button class="poga">Izvēlies savam projektam</button></a></p>
+            <div class="kajene">
+                Nikola Šakele · Bauskas vidusskola · Zinātniskās pētniecības darbs (ZPD), 2026<br>
+                Kontakts: <a href="mailto:nikolasakele@gmail.com">nikolasakele@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

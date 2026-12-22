@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Izvēlies metodoloģiju</title>
+    <style>
+        body { margin: 0; display: flex; font-family: Arial, sans-serif; background: #ffffff; color: #3d2a33; }
+        .kreisa-puse { width: 250px; background: #f7d3e1; color: #8a2a55; padding: 20px; position: fixed; height: 100%; box-sizing: border-box; }
+        .kreisa-puse h3 { margin-top: 5px; font-size: 20px; }
+        .vards { font-size: 13px; margin-bottom: 20px; color: #a4476e; }
+        .kreisa-puse a { color: #8a2a55; display: block; text-decoration: none; padding: 8px 10px; margin-bottom: 3px; border-radius: 8px; }
+        .kreisa-puse a:hover { background: #fbe6ee; }
+        .kreisa-puse a.aktiva { color: white; font-weight: bold; background: #d9588f; }
+        .liela-lapa { margin-left: 290px; padding: 25px; width: 100%; min-width: 0; box-sizing: border-box; }
+        .balta-kaste { background: white; padding: 35px; border-radius: 16px; min-height: 500px; line-height: 1.55; }
+        .balta-kaste h1, .balta-kaste h2, .balta-kaste h3, .balta-kaste a { color: #b03a6f; }
+        .balta-kaste h1 { margin-top: 0; }
+        .kartite h3 { margin-top: 0; }
+        .jautajums { margin-bottom: 18px; }
+        .jautajums label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .jautajums select { width: 100%; max-width: 420px; padding: 8px; font-size: 15px; border: 1px solid #e8a3bf; border-radius: 8px; }
+        .poga { background: #d9588f; color: white; border: none; padding: 12px 28px; font-size: 17px; font-weight: bold; border-radius: 25px; cursor: pointer; }
+        .piezime { color: #7a5a68; font-size: 14px; }
+        .riks-rinda { display: flex; gap: 30px; align-items: flex-start; }
+        .riks-forma { flex: 1; min-width: 0; }
+        .malas { width: 220px; flex-shrink: 0; display: flex; flex-direction: column; gap: 15px; position: sticky; top: 25px; }
+        .malas img { width: 100%; border-radius: 14px; display: block; object-fit: cover; }
+        .malas .ikona { background: #fdf1f6; padding: 20px; box-sizing: border-box; object-fit: contain; }
+        .kajene { margin-top: 40px; padding-top: 15px; border-top: 1px solid #f0cbd9; font-size: 13px; color: #a4476e; }
+        @media (max-width: 800px) {
+            body { flex-direction: column; }
+            .kreisa-puse { position: static; width: 100%; height: auto; }
+            .liela-lapa { margin-left: 0; }
+        }
+        @media (max-width: 1100px) {
+            .riks-rinda { flex-direction: column; }
+            .malas { width: 100%; flex-direction: row; position: static; }
+            .malas img { flex: 1; min-width: 0; height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kreisa-puse">
+        <h3>Izvēlne</h3>
+        <div class="vards">Nikola Šakele</div>
+        <a href="index.html">Sākums</a>
+        <a href="kapec.html">Kāpēc vajag?</a>
+        <a href="metodologijas.html">Kādas metodoloģijas ir?</a>
+        <a href="riks.html" class="aktiva">Izvēlies metodoloģiju</a>
+        <a href="ka-darbojas.html">Kā tas darbojas?</a>
+        <a href="par-mani.html">Par mani</a>
+    </div>
+
+    <div class="liela-lapa">
+        <div class="balta-kaste">
+            <h1>Izvēlies metodoloģiju</h1>
+            <p>Atbildi uz visiem jautājumiem par savu projektu.</p>
+
+            <div class="riks-rinda">
+            <div class="riks-forma">
+            <form action="rezultats.html" method="get">
+
+                <div class="jautajums">
+                    <label for="k0">1. Kurā nozarē tiek īstenots projekts?</label>
+                    <select name="k0" id="k0" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">IT un programmatūra</option>
+                        <option value="1">Ražošana un būvniecība</option>
+                        <option value="2">Veselība un farmācija</option>
+                        <option value="3">Mārketings un mediji</option>
+                        <option value="4">Tirdzniecība un loģistika</option>
+                        <option value="5">Finanses un konsultācijas</option>
+                        <option value="6">Izglītība</option>
+                        <option value="7">Viesmīlība un pakalpojumi</option>
+                    </select>
+                </div>
+
+                <div class="jautajums">
+                    <label for="k1">2. Kāds ir projekta aptuvenais budžets?</label>
+                    <select name="k1" id="k1" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">Līdz 2 000 €</option>
+                        <option value="1">2 000–10 000 €</option>
+                        <option value="2">10 000–50 000 €</option>
+                        <option value="3">50 000–250 000 €</option>
+                        <option value="4">Virs 250 000 €</option>
+                    </select>
+                </div>
+
+                <div class="jautajums">
+                    <label for="k2">3. Cik cilvēku ir projekta komandā?</label>
+                    <select name="k2" id="k2" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">1–4 cilvēki</option>
+                        <option value="1">5–9 cilvēki</option>
+                        <option value="2">10–20 cilvēki</option>
+                        <option value="3">Vairāk nekā 20</option>
+                    </select>
+                </div>
+
+                <div class="jautajums">
+                    <label for="k3">4. Cik ilgs ir projekts?</label>
+                    <select name="k3" id="k3" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">Īss (līdz 3 mēn.)</option>
+                        <option value="1">Vidējs (3–12 mēn.)</option>
+                        <option value="2">Ilgs (virs 1 gada)</option>
+                    </select>
+                </div>
+
+                <div class="jautajums">
+                    <label for="k4">5. Kā komanda ir organizēta ģeogrāfiski?</label>
+                    <select name="k4" id="k4" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">Birojā</option>
+                        <option value="1">Hibrīds</option>
+                        <option value="2">Attālināti</option>
+                    </select>
+                </div>
+
+                <div class="jautajums">
+                    <label for="k5">6. Cik bieži projekta prasības vai mērķi mainās projekta laikā?</label>
+                    <select name="k5" id="k5" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">1 – nemainās</option>
+                        <option value="1">2</option>
+                        <option value="2">3</option>
+                        <option value="3">4</option>
+                        <option value="4">5 – mainās ļoti bieži</option>
+                    </select>
+                </div>
+
+                <div class="jautajums">
+                    <label for="k6">7. Cik stingrs ir projekta termiņš?</label>
+                    <select name="k6" id="k6" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">1 – elastīgs</option>
+                        <option value="1">2</option>
+                        <option value="2">3</option>
+                        <option value="3">4</option>
+                        <option value="4">5 – ļoti stingrs</option>
+                    </select>
+                </div>
+
+                <div class="jautajums">
+                    <label for="k7">8. Cik stingrs ir projekta budžets?</label>
+                    <select name="k7" id="k7" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">1 – elastīgs</option>
+                        <option value="1">2</option>
+                        <option value="2">3</option>
+                        <option value="3">4</option>
+                        <option value="4">5 – ļoti stingrs</option>
+                    </select>
+                </div>
+
+                <div class="jautajums">
+                    <label for="k8">9. Cik bieži klients vai galvenie ieinteresētie piedalās projektā?</label>
+                    <select name="k8" id="k8" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">1 – maz iesaistīts</option>
+                        <option value="1">2</option>
+                        <option value="2">3</option>
+                        <option value="3">4</option>
+                        <option value="4">5 – ļoti iesaistīts</option>
+                    </select>
+                </div>
+
+                <div class="jautajums">
+                    <label for="k9">10. Cik liela ir tehniskā sarežģītība un nenoteiktība (risks)?</label>
+                    <select name="k9" id="k9" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">1 – vienkāršs</option>
+                        <option value="1">2</option>
+                        <option value="2">3</option>
+                        <option value="3">4</option>
+                        <option value="4">5 – ļoti sarežģīts</option>
+                    </select>
+                </div>
+
+                <div class="jautajums">
+                    <label for="k10">11. Cik pieredzējusi ir komanda ar izvēlēto vadības pieeju?</label>
+                    <select name="k10" id="k10" required>
+                        <option value="">– izvēlies –</option>
+                        <option value="0">1 – nav pieredzes</option>
+                        <option value="1">2</option>
+                        <option value="2">3</option>
+                        <option value="3">4</option>
+                        <option value="4">5 – liela pieredze</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="poga">Parādīt rezultātu</button>
+            </form>
+            </div>
+            <div class="malas">
+                <img src="kopa.png" alt="Komanda ar zvaigzni" class="ikona">
+                <img src="kapnes.jpg" alt="Rozā kāpnes">
+                <img src="plan.avif" alt="Rozā plānotājs un piezīmju grāmatiņa">
+                
+            </div>
+            </div>
+            <div class="kajene">
+                Nikola Šakele · Bauskas vidusskola · Zinātniskās pētniecības darbs (ZPD), 2026<br>
+                Kontakts: <a href="mailto:nikolasakele@gmail.com">nikolasakele@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+<script src="lang.js"></script>
+</body>
+</html>

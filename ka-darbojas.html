@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kā tas darbojas</title>
+    <style>
+        body { margin: 0; display: flex; font-family: Arial, sans-serif; background: #ffffff; color: #3d2a33; }
+        .kreisa-puse { width: 250px; background: #f7d3e1; color: #8a2a55; padding: 20px; position: fixed; height: 100%; box-sizing: border-box; }
+        .kreisa-puse h3 { margin-top: 5px; font-size: 20px; }
+        .vards { font-size: 13px; margin-bottom: 20px; color: #a4476e; }
+        .kreisa-puse a { color: #8a2a55; display: block; text-decoration: none; padding: 8px 10px; margin-bottom: 3px; border-radius: 8px; }
+        .kreisa-puse a:hover { background: #fbe6ee; }
+        .kreisa-puse a.aktiva { color: white; font-weight: bold; background: #d9588f; }
+        .liela-lapa { margin-left: 290px; padding: 25px; width: 100%; min-width: 0; box-sizing: border-box; }
+        .balta-kaste { background: white; padding: 35px; border-radius: 16px; min-height: 500px; line-height: 1.55; }
+        .balta-kaste h1, .balta-kaste h2, .balta-kaste h3, .balta-kaste a { color: #b03a6f; }
+        .balta-kaste h1 { margin-top: 0; }
+        .balta-kaste img { max-width: 100%; height: auto; }
+        .tabulas-rinda { display: flex; gap: 25px; align-items: center; flex-wrap: wrap; }
+        .tabula { overflow-x: auto; flex: 1 1 520px; min-width: 0; }
+        .medala { width: 150px; flex-shrink: 0; margin: 0 auto; }
+        table { border-collapse: collapse; margin: 12px 0; }
+        th, td { border: 1px solid #e8c4d3; padding: 6px 12px; text-align: left; }
+        th { background: #f7d3e1; color: #8a2a55; }
+        .kajene { margin-top: 40px; padding-top: 15px; border-top: 1px solid #f0cbd9; font-size: 13px; color: #a4476e; }
+        @media (max-width: 800px) {
+            body { flex-direction: column; }
+            .kreisa-puse { position: static; width: 100%; height: auto; }
+            .liela-lapa { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kreisa-puse">
+        <h3>Izvēlne</h3>
+        <div class="vards">Nikola Šakele</div>
+        <a href="index.html">Sākums</a>
+        <a href="kapec.html">Kāpēc vajag?</a>
+        <a href="metodologijas.html">Kādas metodoloģijas ir?</a>
+        <a href="riks.html">Izvēlies metodoloģiju</a>
+        <a href="ka-darbojas.html" class="aktiva">Kā tas darbojas?</a>
+        <a href="par-mani.html">Par mani</a>
+    </div>
+
+    <div class="liela-lapa">
+        <div class="balta-kaste">
+            <h1>Kā tas darbojas?</h1>
+
+            <h3>Datu avots</h3>
+            <p>Datus ievācu ar anonīmu aptauju (17 jautājumi). Atbildēja uzņēmumi no Latvijas (50 projekti), Igaunijas (28) un Lietuvas (25), kopā 103 pabeigti projekti.</p>
+
+            <h3>Kā rīks izvēlas metodoloģiju</h3>
+            <p>1. Projektu uzskatu par veiksmīgu, ja mērķu sasniegšana novērtēta ar 4 vai 5 no 5. Tādi ir 88 no 103 projektiem.<br>
+               2. Katrai metodoloģijai paņēmu tikai tās veiksmīgos projektus un skatījos, kuras atbildes uz katru jautājumu ir biežākās. Biežākā atbilde saņem koeficientu k = 1, pārējās mazāku, bet tāda, kas nav sastopama nevienā projektā, saņem 0.<br>
+               3. Svars w rāda, cik svarīgs kritērijs ir konkrētajai metodoloģijai. To ieguvu no jautājuma, kuru faktoru respondenti minēja kā svarīgāko metodoloģijas izvēlē.<br>
+               4. Katrai metodoloģijai rezultātu rēķina šādi:</p>
+            <p><b>R = w₁·k₁ + w₂·k₂ + … + w₁₁·k₁₁</b></p>
+            <p>Kur R ir metodoloģijas rezultāts (no 0 līdz 1), w ir kritērija svars, k ir koeficients tavai atbildei, bet skaitļi 1–11 ir projekta kritēriji. Ieteicamā ir metodoloģija ar lielāko R.</p>
+
+            <h3>Kritēriju svari w</h3>
+            <div class="tabulas-rinda">
+            <div class="tabula">
+            <table>
+                <tr><th>Kritērijs</th><th>Waterfall</th><th>Agile/Scrum</th><th>Kanban</th><th>Hibrīdā</th><th>Lean/Six Sigma</th></tr>
+                <tr><td>Nozare</td><td>0.30</td><td>0.14</td><td>0.31</td><td>0.24</td><td>0.46</td></tr>
+                <tr><td>Budžeta apjoms</td><td>0.04</td><td>0.11</td><td>0.05</td><td>0.05</td><td>0.15</td></tr>
+                <tr><td>Komandas izmērs</td><td>0.04</td><td>0.01</td><td>0.00</td><td>0.09</td><td>0.00</td></tr>
+                <tr><td>Projekta ilgums</td><td>0.04</td><td>0.01</td><td>0.17</td><td>0.08</td><td>0.00</td></tr>
+                <tr><td>Ģeogrāfija</td><td>0.04</td><td>0.01</td><td>0.00</td><td>0.09</td><td>0.00</td></tr>
+                <tr><td>Prasību izmaiņas</td><td>0.00</td><td>0.28</td><td>0.07</td><td>0.16</td><td>0.00</td></tr>
+                <tr><td>Termiņa stingrība</td><td>0.30</td><td>0.03</td><td>0.00</td><td>0.07</td><td>0.00</td></tr>
+                <tr><td>Budžeta stingrība</td><td>0.04</td><td>0.11</td><td>0.05</td><td>0.05</td><td>0.15</td></tr>
+                <tr><td>Klienta iesaiste</td><td>0.02</td><td>0.20</td><td>0.03</td><td>0.10</td><td>0.00</td></tr>
+                <tr><td>Sarežģītība un risks</td><td>0.19</td><td>0.06</td><td>0.10</td><td>0.06</td><td>0.00</td></tr>
+                <tr><td>Komandas pieredze</td><td>0.02</td><td>0.03</td><td>0.21</td><td>0.01</td><td>0.23</td></tr>
+            </table>
+            </div>
+            <img src="medala.webp" alt="Medaļa ar zvaigzni" class="medala">
+            </div>
+
+            <h3>Cik labi rīks darbojas?</h3>
+            <p>Rīku pārbaudīju uz 95 projektiem, kuros izmantota kāda no piecām metodoloģijām. Rīks ieteica to pašu metodoloģiju, ko uzņēmums reāli izmantoja, 76 projektos no 95 (80,0 %). Veiksmīgajos projektos (86) sakritība bija 70 (81,4 %). Tā kā svari un koeficienti veidoti no tiem pašiem veiksmīgajiem projektiem, šis rezultāts ir optimistisks.</p>
+
+            <h3>Ierobežojumi</h3>
+            <p>Kanban pamatā ir tikai 10 veiksmīgi projekti un Lean/Six Sigma tikai 6, tāpēc to rezultāti ir mazāk droši. Dati ir pašu respondentu vērtējums. Rīks neapgalvo, ka kāda metodoloģija ir labāka, tas tikai rāda, kādos apstākļos katra ir sekmīgi lietota. Tāpēc tas ir ieteikums, nevis gatavs lēmums.</p>
+            <div class="kajene">
+                Nikola Šakele · Bauskas vidusskola · Zinātniskās pētniecības darbs (ZPD), 2026<br>
+                Kontakts: <a href="mailto:nikolasakele@gmail.com">nikolasakele@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+<script src="lang.js"></script>
+</body>
+</html>

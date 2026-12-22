@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Par mani</title>
+    <style>
+        body { margin: 0; display: flex; font-family: Arial, sans-serif; background: #ffffff; color: #3d2a33; }
+        .kreisa-puse { width: 250px; background: #f7d3e1; color: #8a2a55; padding: 20px; position: fixed; height: 100%; box-sizing: border-box; }
+        .kreisa-puse h3 { margin-top: 5px; font-size: 20px; }
+        .vards { font-size: 13px; margin-bottom: 20px; color: #a4476e; }
+        .kreisa-puse a { color: #8a2a55; display: block; text-decoration: none; padding: 8px 10px; margin-bottom: 3px; border-radius: 8px; }
+        .kreisa-puse a:hover { background: #fbe6ee; }
+        .kreisa-puse a.aktiva { color: white; font-weight: bold; background: #d9588f; }
+        .liela-lapa { margin-left: 290px; padding: 25px; width: 100%; min-width: 0; box-sizing: border-box; }
+        .balta-kaste { background: white; padding: 35px; border-radius: 16px; min-height: 500px; line-height: 1.55; }
+        .balta-kaste h1, .balta-kaste h2, .balta-kaste h3, .balta-kaste a { color: #b03a6f; }
+        .balta-kaste h1 { margin-top: 0; }
+        .kajene { margin-top: 40px; padding-top: 15px; border-top: 1px solid #f0cbd9; font-size: 13px; color: #a4476e; }
+        @media (max-width: 800px) {
+            body { flex-direction: column; }
+            .kreisa-puse { position: static; width: 100%; height: auto; }
+            .liela-lapa { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kreisa-puse">
+        <h3>Izvēlne</h3>
+        <div class="vards">Nikola Šakele</div>
+        <a href="index.html">Sākums</a>
+        <a href="kapec.html">Kāpēc vajag?</a>
+        <a href="metodologijas.html">Kādas metodoloģijas ir?</a>
+        <a href="riks.html">Izvēlies metodoloģiju</a>
+        <a href="ka-darbojas.html">Kā tas darbojas?</a>
+        <a href="par-mani.html" class="aktiva">Par mani</a>
+    </div>
+
+    <div class="liela-lapa">
+        <div class="balta-kaste">
+            <h1>Par mani un pētījumu</h1>
+
+            <div><img src="es.jpeg" height="200"> </div>
+            <p>Mani sauc <b>Nikola Šakele</b>, un es mācos Bauskas vidusskolas 12. klasē, Latvijā.</p>
+
+            <h3>Mans pētījums</h3>
+            <p>Šī lapa ir izveidota manā zinātniskās pētniecības darbā (ZPD) par projektu vadības metodoloģijām Baltijā (Latvijā, Lietuvā un Igaunijā). Darba nosaukums ir "Projektu vadības metodoloģijas izvēles optimizācija Baltijas uzņēmumos, izstrādājot matemātisko modeli un tiešsaistes rīku".</p>
+            <p>Darba mērķis ir izveidot matemātisku modeli un bezmaksas tiešsaistes rīku, kas uzņēmējiem palīdz izvēlēties projektiem piemērotāko metodoloģiju.</p>
+
+            <h3>Par aptauju</h3>
+            <p>Datus ievācu ar anonīmu aptauju. Respondentiem lūdzu atbildēt uz jautājumiem par vienu nesen pabeigtu projektu, kurā viņi piedalījušies. Aptauja aizņēma apmēram 2 minūtes, un atbildes izmantotas tikai pētniecībai. Kopā ieguvu 103 projektu aprakstus no Latvijas, Lietuvas un Igaunijas.</p>
+            <p>Liels paldies visiem, kas atbildēja!</p>
+
+            <h3>Sazinies ar mani</h3>
+            <p>Ja ir jautājumi vai ieteikumi, raksti uz <a href="mailto:nikolasakele@gmail.com">nikolasakele@gmail.com</a>.</p>
+            <div class="kajene">
+                Nikola Šakele · Bauskas vidusskola · Zinātniskās pētniecības darbs (ZPD), 2026<br>
+                Kontakts: <a href="mailto:nikolasakele@gmail.com">nikolasakele@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+<script src="lang.js"></script>
+</body>
+</html>

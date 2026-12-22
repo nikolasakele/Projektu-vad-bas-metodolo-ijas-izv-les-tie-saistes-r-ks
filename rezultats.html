@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rezultāts</title>
+    <style>
+        body { margin: 0; display: flex; font-family: Arial, sans-serif; background: #fdf1f6; color: #3d2a33; }
+        .kreisa-puse { width: 250px; background: #f7d3e1; color: #8a2a55; padding: 20px; position: fixed; height: 100%; box-sizing: border-box; }
+        .kreisa-puse h3 { margin-top: 5px; font-size: 20px; }
+        .vards { font-size: 13px; margin-bottom: 20px; color: #a4476e; }
+        .kreisa-puse a { color: #8a2a55; display: block; text-decoration: none; padding: 8px 10px; margin-bottom: 3px; border-radius: 8px; }
+        .kreisa-puse a:hover { background: #fbe6ee; }
+        .kreisa-puse a.aktiva { color: white; font-weight: bold; background: #d9588f; }
+        .liela-lapa { margin-left: 290px; padding: 25px; width: 100%; box-sizing: border-box; }
+        .balta-kaste { background: white; padding: 35px; border-radius: 16px; min-height: 500px; line-height: 1.55; }
+        .balta-kaste h1, .balta-kaste h2, .balta-kaste h3, .balta-kaste a { color: #b03a6f; }
+        .balta-kaste h1 { margin-top: 0; }
+        .attels-vieta { background: #fdf1f6; border: 2px dashed #e8a3bf; color: #a4476e; text-align: center; padding: 50px 20px; margin: 18px 0; font-size: 14px; }
+        .kartites { display: flex; flex-wrap: wrap; gap: 15px; margin: 20px 0; }
+        .kartite { flex: 1; min-width: 180px; background: #fdf1f6; border-radius: 12px; padding: 18px; border-top: 5px solid #e8a3bf; }
+        .kartite h3 { margin-top: 0; }
+        .skaitli { display: flex; flex-wrap: wrap; gap: 15px; margin: 20px 0; }
+        .skaitlis { flex: 1; min-width: 120px; background: #f7d3e1; border-radius: 12px; padding: 15px; text-align: center; }
+        .skaitlis b { display: block; font-size: 30px; color: #b03a6f; }
+        .jautajums { margin-bottom: 18px; }
+        .jautajums label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .jautajums select { width: 100%; max-width: 420px; padding: 8px; font-size: 15px; border: 1px solid #e8a3bf; border-radius: 8px; }
+        .poga { background: #d9588f; color: white; border: none; padding: 12px 28px; font-size: 17px; font-weight: bold; border-radius: 25px; cursor: pointer; }
+        .ieteikums { background: #fde8f0; border-left: 8px solid #d9588f; padding: 15px 20px; margin: 15px 0; }
+        .ieteikums h2 { margin: 0 0 8px 0; }
+        .josla-rinda { margin-bottom: 12px; }
+        .josla-fons { background: #f3dbe5; border-radius: 12px; height: 24px; }
+        .josla { background: #e8a3bf; height: 24px; border-radius: 12px; }
+        .josla-labaka { background: #d9588f; }
+        table { border-collapse: collapse; margin: 12px 0; }
+        th, td { border: 1px solid #e8c4d3; padding: 6px 12px; text-align: left; }
+        th { background: #f7d3e1; color: #8a2a55; }
+        .piezime { color: #7a5a68; font-size: 14px; }
+        .kajene { margin-top: 40px; padding-top: 15px; border-top: 1px solid #f0cbd9; font-size: 13px; color: #a4476e; }
+        @media (max-width: 800px) {
+            body { flex-direction: column; }
+            .kreisa-puse { position: static; width: 100%; height: auto; }
+            .liela-lapa { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kreisa-puse">
+        <h3>Izvēlne</h3>
+        <div class="vards">Nikola Šakele</div>
+        <a href="index.html">Sākums</a>
+        <a href="kapec.html">Kāpēc vajag?</a>
+        <a href="metodologijas.html">Kādas metodoloģijas ir?</a>
+        <a href="riks.html" class="aktiva">Izvēlies metodoloģiju</a>
+        <a href="ka-darbojas.html">Kā tas darbojas?</a>
+        <a href="par-mani.html">Par mani</a>
+    </div>
+
+    <div class="liela-lapa">
+        <div class="balta-kaste">
+            <h1>Rezultāts</h1>
+            <div id="saturs"></div>
+            <div class="kajene">
+                Nikola Šakele · Bauskas vidusskola · Zinātniskās pētniecības darbs (ZPD), 2026<br>
+                Kontakts: <a href="mailto:nikolasakele@gmail.com">nikolasakele@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+var metodes = ["Waterfall", "Agile/Scrum", "Kanban", "Hibrīdā", "Lean/Six Sigma"];
+
+// Katram kritērijam: svari w (pa vienam katrai metodei)
+// un koeficienti k (katrai atbildei pieci skaitļi, tādā pašā secībā kā metodes).
+var kriteriji = [
+  {
+    nosaukums: "Nozare",
+    jautajums: "Kurā nozarē tiek īstenots projekts?",
+    atbildes: ["IT un programmatūra", "Ražošana un būvniecība", "Veselība un farmācija", "Mārketings un mediji", "Tirdzniecība un loģistika", "Finanses un konsultācijas", "Izglītība", "Viesmīlība un pakalpojumi"],
+    svari: [0.2963, 0.1449, 0.3103, 0.2442, 0.4615],
+    koef: [
+      [0, 1, 1, 1, 0],
+      [1, 0, 0, 0.0909, 0],
+      [0, 0.2222, 0, 0.4545, 1],
+      [0, 0.8889, 0, 0.2727, 0],
+      [0, 0.3333, 0.75, 0, 0.3333],
+      [0.0625, 0, 0.75, 0.1818, 0.6667],
+      [0.0625, 0, 0, 0.6364, 0],
+      [0, 0.1111, 0, 0, 0],
+    ]
+  },
+  {
+    nosaukums: "Budžeta apjoms",
+    jautajums: "Kāds ir projekta aptuvenais budžets?",
+    atbildes: ["Līdz 2 000 €", "2 000–10 000 €", "10 000–50 000 €", "50 000–250 000 €", "Virs 250 000 €"],
+    svari: [0.037, 0.1087, 0.0517, 0.0465, 0.1538],
+    koef: [
+      [0, 0.1111, 0.1667, 0, 0],
+      [0, 0.1111, 1, 0, 0],
+      [0.2, 1, 0, 0.5833, 1],
+      [1, 0.6667, 0.1667, 1, 1],
+      [0.6, 0.2222, 0.1667, 0.8333, 0],
+    ]
+  },
+  {
+    nosaukums: "Komandas izmērs",
+    jautajums: "Cik cilvēku ir projekta komandā?",
+    atbildes: ["1–4 cilvēki", "5–9 cilvēki", "10–20 cilvēki", "Vairāk nekā 20"],
+    svari: [0.037, 0.0145, 0, 0.0872, 0],
+    koef: [
+      [0, 1, 1, 0.4, 0],
+      [0, 0.6923, 0.8, 0.6, 1],
+      [1, 0.0769, 0.2, 1, 0.2],
+      [1, 0, 0, 0.9, 0],
+    ]
+  },
+  {
+    nosaukums: "Projekta ilgums",
+    jautajums: "Cik ilgs ir projekts?",
+    atbildes: ["Īss (līdz 3 mēn.)", "Vidējs (3–12 mēn.)", "Ilgs (virs 1 gada)"],
+    svari: [0.037, 0.0145, 0.1724, 0.0814, 0],
+    koef: [
+      [0, 1, 0, 0.1875, 0.2],
+      [0.6364, 1, 0.6, 0.625, 1],
+      [1, 0.375, 1, 1, 0],
+    ]
+  },
+  {
+    nosaukums: "Ģeogrāfija",
+    jautajums: "Kā komanda ir organizēta ģeogrāfiski?",
+    atbildes: ["Birojā", "Hibrīds", "Attālināti"],
+    svari: [0.037, 0.0145, 0, 0.0872, 0],
+    koef: [
+      [1, 0.1667, 0.3333, 0.4444, 1],
+      [0.5, 0.75, 1, 1, 0.2],
+      [0, 1, 0.3333, 0.1667, 0],
+    ]
+  },
+  {
+    nosaukums: "Prasību izmaiņas",
+    jautajums: "Cik bieži projekta prasības vai mērķi mainās projekta laikā?",
+    atbildes: ["1 – nemainās", "2", "3", "4", "5 – mainās ļoti bieži"],
+    svari: [0, 0.2754, 0.069, 0.1628, 0],
+    koef: [
+      [1, 0.0588, 0, 0, 1],
+      [1, 0.0588, 0, 0.4, 0.5],
+      [0.4286, 0.1176, 0.1667, 1, 0],
+      [0.1429, 0.1176, 0.5, 1, 0],
+      [0, 1, 1, 0.5, 0],
+    ]
+  },
+  {
+    nosaukums: "Termiņa stingrība",
+    jautajums: "Cik stingrs ir projekta termiņš?",
+    atbildes: ["1 – elastīgs", "2", "3", "4", "5 – ļoti stingrs"],
+    svari: [0.2963, 0.029, 0, 0.0698, 0],
+    koef: [
+      [0, 0.7778, 1, 0, 0],
+      [0, 1, 1, 0.0714, 0],
+      [0, 0.4444, 0.5, 0.2143, 0.5],
+      [0.5, 0.2222, 0, 0.7857, 1],
+      [1, 0.1111, 0, 1, 0],
+    ]
+  },
+  {
+    nosaukums: "Budžeta stingrība",
+    jautajums: "Cik stingrs ir projekta budžets?",
+    atbildes: ["1 – elastīgs", "2", "3", "4", "5 – ļoti stingrs"],
+    svari: [0.037, 0.1087, 0.0517, 0.0465, 0.1538],
+    koef: [
+      [0, 0.8571, 1, 0.0909, 0],
+      [0, 0.7143, 0.3333, 0.2727, 0],
+      [0, 1, 0.1667, 0.2727, 0],
+      [1, 0.7143, 0.1667, 1, 1],
+      [0.6364, 0, 0, 1, 0.5],
+    ]
+  },
+  {
+    nosaukums: "Klienta iesaiste",
+    jautajums: "Cik bieži klients vai galvenie ieinteresētie piedalās projektā?",
+    atbildes: ["1 – maz iesaistīts", "2", "3", "4", "5 – ļoti iesaistīts"],
+    svari: [0.0185, 0.2029, 0.0345, 0.1047, 0],
+    koef: [
+      [1, 0.0556, 0, 0, 0],
+      [0.75, 0.0556, 0.1429, 0, 0.25],
+      [0.25, 0, 1, 0.4615, 1],
+      [0.25, 0.1667, 0.1429, 1, 0.25],
+      [0, 1, 0.1429, 0.7692, 0],
+    ]
+  },
+  {
+    nosaukums: "Sarežģītība un risks",
+    jautajums: "Cik liela ir tehniskā sarežģītība un nenoteiktība (risks)?",
+    atbildes: ["1 – vienkāršs", "2", "3", "4", "5 – ļoti sarežģīts"],
+    svari: [0.1852, 0.058, 0.1034, 0.0581, 0],
+    koef: [
+      [0, 1, 0.3333, 0.2727, 0.25],
+      [0.2222, 0.7, 1, 0.7273, 1],
+      [0.2222, 0.3, 0, 1, 0.25],
+      [1, 0.2, 0.3333, 0.3636, 0],
+      [0.5556, 0.1, 0, 0.2727, 0],
+    ]
+  },
+  {
+    nosaukums: "Komandas pieredze",
+    jautajums: "Cik pieredzējusi ir komanda ar izvēlēto vadības pieeju?",
+    atbildes: ["1 – nav pieredzes", "2", "3", "4", "5 – liela pieredze"],
+    svari: [0.0185, 0.029, 0.2069, 0.0116, 0.2308],
+    koef: [
+      [0, 0, 0, 0, 0],
+      [0.3333, 0.4444, 0.2, 0.5385, 1],
+      [1, 0.5556, 1, 0.5385, 0.3333],
+      [0.8333, 1, 0.6, 1, 0.6667],
+      [0.8333, 0.5556, 0.2, 0.1538, 0],
+    ]
+  },
+];
+
+        // 1. Paņemam atbildes no adreses (tās atnāk no veidlapas riks.html)
+        var adrese = new URLSearchParams(window.location.search);
+
+        // Apraksti metodoloģijām
+        var apraksti = [
+            "Secīgas fāzes ar skaidru plānu sākumā. Piemērota, ja prasības ir stabilas un termiņi un budžets ir stingri.",
+            "Īsi cikli (sprinti) ar regulāru klienta atsauksmi. Piemērota, ja prasības bieži mainās.",
+            "Vizuāls uzdevumu dēlis un nepārtraukta darba plūsma. Piemērota elastīgiem termiņiem un nepārtrauktam darbam.",
+            "Waterfall plānošana kopā ar Agile izpildi. Piemērota, ja termiņi ir stingri, bet prasības daļēji mainās.",
+            "Procesu uzlabošana un zudumu samazināšana. Piemērota stabiliem, atkārtotiem procesiem."
+        ];
+
+        var saturs = document.getElementById("saturs");
+
+        // Ja kāds atvēris lapu bez atbildēm
+        if (adrese.get("k0") == null) {
+            saturs.innerHTML = "<p>Nav atbilžu. Lūdzu vispirms atbildi uz jautājumiem.</p><p><a href='riks.html'>Uz jautājumiem</a></p>";
+        } else {
+
+            // 2. Katrai metodei R sākas ar 0
+            var R = [0, 0, 0, 0, 0];
+
+            // Šeit glabāsim tabulu ar punktiem (pa kritērijiem) katrai metodei
+            var punkti = [[], [], [], [], []];
+
+            // 3. Ejam cauri visiem 11 kritērijiem
+            for (var i = 0; i < kriteriji.length; i++) {
+                var izvele = Number(adrese.get("k" + i));   // kuru atbildi lietotājs izvēlējās
+
+                // 4. Katrai metodei: punkti = svars * koeficients
+                for (var m = 0; m < 5; m++) {
+                    var svars = kriteriji[i].svari[m];
+                    var koef = kriteriji[i].koef[izvele][m];
+                    var p = svars * koef;
+                    punkti[m].push(p);
+                    R[m] = R[m] + p;      // pieskaitām pie kopējā rezultāta
+                }
+            }
+
+            // 5. Atrodam metodi ar lielāko R
+            var labaka = 0;
+            for (var m = 1; m < 5; m++) {
+                if (R[m] > R[labaka]) {
+                    labaka = m;
+                }
+            }
+
+            // 6. Veidojam lapu
+            var teksts = "";
+            teksts += "<div class='ieteikums'>";
+            teksts += "<p>Tavam projektam vislabāk atbilst:</p>";
+            teksts += "<h2>" + metodes[labaka] + "</h2>";
+            teksts += "<p>" + apraksti[labaka] + "</p>";
+            teksts += "</div>";
+
+            // Joslas visām metodēm
+            teksts += "<h3>Visu metodoloģiju atbilstība</h3>";
+            for (var m = 0; m < 5; m++) {
+                var procenti = Math.round(R[m] * 100);
+                var krasa = "josla";
+                if (m == labaka) {
+                    krasa = "josla josla-labaka";
+                }
+                teksts += "<div class='josla-rinda'>";
+                teksts += "<b>" + metodes[m] + ": " + procenti + "%</b>";
+                teksts += "<div class='josla-fons'><div class='" + krasa + "' style='width:" + procenti + "%'></div></div>";
+                teksts += "</div>";
+            }
+
+            // Tabula: no kā sastāv ieteiktās metodes rezultāts
+            teksts += "<h3>No kā sastāv rezultāts (" + metodes[labaka] + ")</h3>";
+            teksts += "<table>";
+            teksts += "<tr><th>Kritērijs</th><th>Tava atbilde</th><th>Svars w</th><th>Koeficients k</th><th>w · k</th></tr>";
+            for (var i = 0; i < kriteriji.length; i++) {
+                var izvele = Number(adrese.get("k" + i));
+                var w = kriteriji[i].svari[labaka];
+                var k = kriteriji[i].koef[izvele][labaka];
+                teksts += "<tr>";
+                teksts += "<td>" + kriteriji[i].nosaukums + "</td>";
+                teksts += "<td>" + kriteriji[i].atbildes[izvele] + "</td>";
+                teksts += "<td>" + w.toFixed(2) + "</td>";
+                teksts += "<td>" + k.toFixed(2) + "</td>";
+                teksts += "<td>" + punkti[labaka][i].toFixed(2) + "</td>";
+                teksts += "</tr>";
+            }
+            teksts += "<tr><th colspan='4'>Kopā R</th><th>" + R[labaka].toFixed(2) + "</th></tr>";
+            teksts += "</table>";
+
+            teksts += "<p class='piezime'>Rezultāts ir ieteikums, kas balstīts uz 103 projektu aptauju. Kā tas aprēķināts, skaties lapā <a href='ka-darbojas.html'>Kā tas darbojas?</a></p>";
+            teksts += "<p><a href='riks.html'><button class='poga'>Atkārtot</button></a></p>";
+
+            saturs.innerHTML = teksts;
+        }
+    </script>
+<script src="lang.js"></script>
+</body>
+</html>

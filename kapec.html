@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kāpēc vajag metodoloģiju</title>
+    <style>
+        body { margin: 0; display: flex; font-family: Arial, sans-serif; background: #ffffff; color: #3d2a33; }
+        .kreisa-puse { width: 250px; background: #f7d3e1; color: #8a2a55; padding: 20px; position: fixed; height: 100%; box-sizing: border-box; }
+        .kreisa-puse h3 { margin-top: 5px; font-size: 20px; }
+        .vards { font-size: 13px; margin-bottom: 20px; color: #a4476e; }
+        .kreisa-puse a { color: #8a2a55; display: block; text-decoration: none; padding: 8px 10px; margin-bottom: 3px; border-radius: 8px; }
+        .kreisa-puse a:hover { background: #fbe6ee; }
+        .kreisa-puse a.aktiva { color: white; font-weight: bold; background: #d9588f; }
+        .liela-lapa { margin-left: 290px; padding: 25px; width: 100%; min-width: 0; box-sizing: border-box; }
+        .balta-kaste { background: white; padding: 35px; border-radius: 16px; min-height: 500px; line-height: 1.55; }
+        .balta-kaste h1, .balta-kaste h2, .balta-kaste h3, .balta-kaste a { color: #b03a6f; }
+        .balta-kaste h1 { margin-top: 0; }
+        .balta-kaste img { max-width: 100%; height: auto; }
+        .trijsturu-rinda { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 12px 0 20px 0; }
+        .trijsturis { display: block; flex: 1 1 auto; min-width: 0; max-width: 460px; height: auto; }
+        .sana-attels { width: 90px; height: auto; flex-shrink: 0; }
+        html[lang="en"] .t-lv { display: none; }
+        html:not([lang="en"]) .t-en { display: none; }
+        .kajene { margin-top: 40px; padding-top: 15px; border-top: 1px solid #f0cbd9; font-size: 13px; color: #a4476e; }
+        @media (max-width: 800px) {
+            .sana-attels { width: 50px; }
+            body { flex-direction: column; }
+            .kreisa-puse { position: static; width: 100%; height: auto; }
+            .liela-lapa { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kreisa-puse">
+        <h3>Izvēlne</h3>
+        <div class="vards">Nikola Šakele</div>
+        <a href="index.html">Sākums</a>
+        <a href="kapec.html" class="aktiva">Kāpēc vajag?</a>
+        <a href="metodologijas.html">Kādas metodoloģijas ir?</a>
+        <a href="riks.html">Izvēlies metodoloģiju</a>
+        <a href="ka-darbojas.html">Kā tas darbojas?</a>
+        <a href="par-mani.html">Par mani</a>
+    </div>
+
+    <div class="liela-lapa">
+        <div class="balta-kaste">
+            <h1>Kāpēc projektiem vajadzīga metodoloģija?</h1>
+
+            <h3>Kas ir projekts un projektu vadība</h3>
+            <p>Projekts ir darbība ar sākumu un beigām, un tā mērķis ir konkrēts rezultāts. Katrs projekts ir mazliet atšķirīgs, tāpēc to, kas izdevās iepriekšējā reizē, nevar vienkārši pārkopēt nākamajam. Projektu vadība ir darba plānošana un uzraudzība, lai rezultātu sasniegtu ar pieejamo naudu, laiku un cilvēkiem.</p>
+
+            <h3>Spriedzes trijstūris</h3>
+            <p>Parasti projektu ierobežo trīs savstarpēji saistīti faktori: apjoms vai kvalitāte, laiks un izmaksas. Mainot vienu, mainās arī pārējie. Ja klients grib vairāk funkciju, bet termiņš paliek tas pats, jāpalielina izmaksas vai jāsamierinās ar zemāku kvalitāti.</p>
+
+            <div class="trijsturu-rinda">
+            <img src="kugis.jpg" alt="Rozā buru laiva" class="sana-attels">
+            <svg class="trijsturis t-lv" viewBox="0 0 600 450" role="img" aria-label="Apjoms / kvalitāte, Laiks, Izmaksas">
+                <defs>
+                    <linearGradient id="glv" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fde8f0"/>
+                        <stop offset="100%" stop-color="#f4bfd3"/>
+                    </linearGradient>
+                    <filter id="slv" x="-20%" y="-20%" width="140%" height="150%">
+                        <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#b03a6f" flood-opacity="0.25"/>
+                    </filter>
+                </defs>
+                <polygon points="300,70 70,375 530,375" fill="url(#glv)" stroke="#d9588f" stroke-width="6" stroke-linejoin="round" filter="url(#slv)"/>
+                <g stroke="#d9588f" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round" opacity="0.7">
+                    <line x1="300" y1="270" x2="300" y2="82"/>
+                    <line x1="300" y1="270" x2="82" y2="368"/>
+                    <line x1="300" y1="270" x2="518" y2="368"/>
+                </g>
+                <circle cx="300" cy="270" r="58" fill="#ffffff" stroke="#d9588f" stroke-width="4"/>
+                <text x="300" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#8a2a55">Projekts</text>
+                <circle cx="300" cy="70" r="13" fill="#d9588f" stroke="#ffffff" stroke-width="4"/>
+                <circle cx="70" cy="375" r="13" fill="#d9588f" stroke="#ffffff" stroke-width="4"/>
+                <circle cx="530" cy="375" r="13" fill="#d9588f" stroke="#ffffff" stroke-width="4"/>
+                <rect x="170" y="8" width="260" height="42" rx="21" fill="#d9588f"/>
+                <text x="300" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">Apjoms / kvalitāte</text>
+                <rect x="10" y="396" width="120" height="42" rx="21" fill="#d9588f"/>
+                <text x="70" y="424" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">Laiks</text>
+                <rect x="470" y="396" width="120" height="42" rx="21" fill="#d9588f"/>
+                <text x="530" y="424" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">Izmaksas</text>
+            </svg>
+            <svg class="trijsturis t-en" viewBox="0 0 600 450" role="img" aria-label="Scope / quality, Time, Cost">
+                <defs>
+                    <linearGradient id="gen" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fde8f0"/>
+                        <stop offset="100%" stop-color="#f4bfd3"/>
+                    </linearGradient>
+                    <filter id="sen" x="-20%" y="-20%" width="140%" height="150%">
+                        <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#b03a6f" flood-opacity="0.25"/>
+                    </filter>
+                </defs>
+                <polygon points="300,70 70,375 530,375" fill="url(#gen)" stroke="#d9588f" stroke-width="6" stroke-linejoin="round" filter="url(#sen)"/>
+                <g stroke="#d9588f" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round" opacity="0.7">
+                    <line x1="300" y1="270" x2="300" y2="82"/>
+                    <line x1="300" y1="270" x2="82" y2="368"/>
+                    <line x1="300" y1="270" x2="518" y2="368"/>
+                </g>
+                <circle cx="300" cy="270" r="58" fill="#ffffff" stroke="#d9588f" stroke-width="4"/>
+                <text x="300" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#8a2a55">Project</text>
+                <circle cx="300" cy="70" r="13" fill="#d9588f" stroke="#ffffff" stroke-width="4"/>
+                <circle cx="70" cy="375" r="13" fill="#d9588f" stroke="#ffffff" stroke-width="4"/>
+                <circle cx="530" cy="375" r="13" fill="#d9588f" stroke="#ffffff" stroke-width="4"/>
+                <rect x="170" y="8" width="260" height="42" rx="21" fill="#d9588f"/>
+                <text x="300" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">Scope / quality</text>
+                <rect x="10" y="396" width="120" height="42" rx="21" fill="#d9588f"/>
+                <text x="70" y="424" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">Time</text>
+                <rect x="470" y="396" width="120" height="42" rx="21" fill="#d9588f"/>
+                <text x="530" y="424" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">Cost</text>
+            </svg>
+            <img src="svari.jpg" alt="Rozā svari" class="sana-attels">
+            </div>
+
+            <h3>Ko dod metodoloģija</h3>
+            <p>Metodoloģija ir noteikumu, procesu un rīku kopums, ko komanda izmanto darbā. Ja noteikumu nav, katrs vadītājs tos izdomā pats, un komandas locekļi var saprast uzdevumus dažādi. Pētījumi rāda, ka organizācijām ar augstāku projektu vadības brieduma līmeni ir augstāki projektu panākumi.</p>
+            <p>To redzu arī savā aptaujā. Projektos bez formālas metodoloģijas veiksmīgi bija tikai 2 no 8, bet pārējos 86 no 95 (90,5 %).</p>
+
+            <h3>Kāpēc nepietiek ar vienu metodoloģiju visiem</h3>
+            <p>Nav tādas metodoloģijas, kas derētu visiem projektiem. PMI 2024. gada pētījumā vidējie rezultāti starp Waterfall, agilo un hibrīdo pieeju atšķīrās tikai nedaudz, un tur secināts, ka pati pieeja augstāku rezultātu nenodrošina. Svarīgi ir izvēlēties tādu, kas atbilst projekta īpašībām. Piemēram, kaskādes pieeja dod skaidru kārtību, bet strauji mainīgā vidē ar to var būt grūti strādāt.</p>
+            <p>Tāpēc uzņēmējam jautājums nav "vai lietot metodoloģiju", bet "kuru izvēlēties šim projektam". Tieši tam ir veltīts šis rīks.</p>
+
+            <p><a href="metodologijas.html">Tālāk: kādas metodoloģijas ir</a></p>
+            <div class="kajene">
+                Nikola Šakele · Bauskas vidusskola · Zinātniskās pētniecības darbs (ZPD), 2026<br>
+                Kontakts: <a href="mailto:nikolasakele@gmail.com">nikolasakele@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+<script src="lang.js"></script>
+</body>
+</html>
